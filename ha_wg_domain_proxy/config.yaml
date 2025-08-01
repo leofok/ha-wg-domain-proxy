@@ -1,0 +1,54 @@
+name: "WG Domain Proxy"
+version: "1.0.0"
+slug: "ha_wg_domain_proxy"
+description: "An intelligent WireGuard proxy for Home Assistant that bypasses geo-restrictions for specific domains."
+url: "https://github.com/leofok/ha-wg-domain-proxy"
+arch:
+  - "aarch64"
+  - "amd64"
+boot: "auto"
+init: false
+host_network: true
+privileged:
+  - "NET_ADMIN"
+map:
+  - "config:rw"
+options:
+  # --- [Interface] Client Settings ---
+  client_private_key: ""
+  client_address: "" # e.g., 10.100.100.2/24
+  dns_server: "" # e.g., 1.1.1.1
+
+  # --- [Peer] Server Settings ---
+  peer_public_key: ""
+  peer_endpoint: ""
+  peer_internal_address: "" # e.g., 10.100.100.1/32 (Recommended for debugging and stability)
+  peer_allowed_ips: [] # Add extra static AllowedIPs (optional)
+  persistent_keepalive: 25
+
+  # --- Add-on Feature Settings ---
+  domains:
+    - "generativelanguage.googleapis.com"
+    - "api.openai.com"
+  update_strategy: "auto" # 'auto' or 'fixed'
+  update_interval: 300 # IP update check frequency (in seconds), for 'fixed' strategy
+
+schema:
+  # --- [Interface] ---
+  client_private_key: "password"
+  client_address: "str"
+  dns_server: "str?"
+
+  # --- [Peer] ---
+  peer_public_key: "str"
+  peer_endpoint: "str"
+  peer_internal_address: "str?"
+  peer_allowed_ips:
+    - "str?"
+  persistent_keepalive: "int?"
+
+  # --- Add-on ---
+  domains:
+    - "str"
+  update_strategy: "list(auto|fixed)"
+  update_interval: "int(60,)" # At least 60 seconds
